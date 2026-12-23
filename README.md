@@ -49,6 +49,7 @@ DB(3306번)와 앱(8080번)은 서버 안에서만 열고, SSH 터널로 확인�
 - `server/setup.sh`: 새 서버에 Java, MySQL, 빈 DB를 준비합니다.
 - `server/memo-app.service`: 서버에서 앱을 실행하는 systemd 설정입니다.
 - `server/migrate.sh`: 데이터를 옮기고 전후를 비교하며 멈춘 시간을 기록합니다. 실패하면 맥북 앱을 다시 켭니다.
+- `server/power.sh`: 요금을 아끼려고 서버를 쓸 때만 켜고 끕니다.
 
 비밀 값은 Git에서 제외한 `.env`와 서버의 `/etc/memo-app.env`에만 있습니다.
 
