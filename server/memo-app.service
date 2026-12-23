@@ -1,0 +1,16 @@
+[Unit]
+Description=Memo app
+After=network-online.target mysql.service
+Wants=network-online.target
+
+[Service]
+User=memo
+EnvironmentFile=/etc/memo-app.env
+ExecStart=/usr/bin/java -jar /opt/memo/app.jar
+Restart=on-failure
+RestartSec=5
+# Java는 정상 종료 신호를 받으면 143으로 끝난다.
+SuccessExitStatus=143
+
+[Install]
+WantedBy=multi-user.target
