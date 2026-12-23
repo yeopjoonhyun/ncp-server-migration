@@ -1,0 +1,48 @@
+plugins {
+    id 'java'
+    id 'org.springframework.boot' version '4.1.2'
+    id 'io.spring.dependency-management' version '1.1.7'
+}
+
+group = 'com.example'
+version = '0.0.2'
+description = 'saa-notes'
+
+java {
+    toolchain {
+        languageVersion = JavaLanguageVersion.of(21)
+    }
+}
+
+repositories {
+    mavenCentral()
+}
+
+dependencies {
+    implementation 'org.springframework.boot:spring-boot-starter-webmvc'
+    implementation 'org.springframework.boot:spring-boot-starter-data-jpa'
+    implementation 'org.springframework.boot:spring-boot-starter-validation'
+
+    // 로드 밸런서가 앱 상태를 확인할 /actuator/health 경로를 제공한다.
+    implementation 'org.springframework.boot:spring-boot-starter-actuator'
+    // /actuator/prometheus 로 요청 수, 오류, 응답 시간 지표를 내보낸다 (EKS의 Prometheus가 수집).
+    runtimeOnly 'io.micrometer:micrometer-registry-prometheus'
+
+    // 로컬과 테스트용 메모리 DB (기본 프로필)
+    runtimeOnly 'com.h2database:h2'
+    // AWS(RDS MySQL)에 붙을 때 쓰는 드라이버 (prod 프로필)
+    runtimeOnly 'com.mysql:mysql-connector-j'
+
+    testImplementation 'org.springframework.boot:spring-boot-starter-webmvc-test'
+    testImplementation 'org.springframework.boot:spring-boot-starter-data-jpa-test'
+    testRuntimeOnly 'org.junit.platform:junit-platform-launcher'
+}
+
+// /actuator/info에 빌드 버전과 시간을 보여 준다. 지금 어느 버전이 배포돼 있는지 바로 확인할 수 있다.
+springBoot {
+    buildInfo()
+}
+
+tasks.named('test') {
+    useJUnitPlatform()
+}
