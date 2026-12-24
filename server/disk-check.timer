@@ -1,0 +1,9 @@
+[Unit]
+Description=Run disk usage check every minute
+
+[Timer]
+OnCalendar=minutely
+AccuracySec=1s
+
+[Install]
+WantedBy=timers.target

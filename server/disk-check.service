@@ -1,0 +1,11 @@
+# 저장 공간 사용률이 LIMIT(%) 이상이면 서버 로그에 경고를 남긴다. disk-check.timer가 1분마다 실행한다.
+# 경고 보기: sudo journalctl -u disk-check -p warning
+# ponytail: 서버 로그에만 남긴다. 휴대폰이나 메일 알림이 필요하면 외부 알림 서비스를 연결한다.
+[Unit]
+Description=Disk usage check
+
+[Service]
+Type=oneshot
+Environment=LIMIT=80
+# <4>는 경고 등급이라는 표시다. systemd 파일에서는 $를 $$로 쓴다.
+ExecStart=/bin/sh -c 'use=$$(df --output=pcent / | tail -1 | tr -dc 0-9); [ "$$use" -lt "$$LIMIT" ] || echo "<4>disk usage $$use percent, limit $$LIMIT percent"'

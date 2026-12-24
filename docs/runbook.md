@@ -86,10 +86,15 @@ ssh memo 'sudo iptables -D OUTPUT -o lo -p tcp --dport 3306 -j DROP'
 ### 3-6. 디스크 부족
 
 ```bash
+ssh memo 'sudo journalctl -u disk-check -p warning -n 5 --no-pager'
 ssh memo 'sudo find / -xdev -type f -size +1G -exec ls -lh {} +'
 ```
 
+첫 줄은 저장 공간이 80% 이상일 때 남은 경고를, 둘째 줄은 1GB가 넘는 파일을 보여 줍니다.
+
 큰 파일을 찾으면 무엇에 쓰는 파일인지 먼저 확인합니다. 지워도 되는 파일만 지우고, 모르는 파일이면 담당자에게 묻습니다.
+
+공간을 비워도 저장은 바로 되지 않을 수 있습니다. MySQL이 60초마다 다시 시도하기 때문입니다. 실습에서는 약 34초가 걸렸습니다. **MySQL을 바로 재시작하지 말고 1분을 먼저 기다립니다.**
 
 ## 4. 복구 확인
 
@@ -108,10 +113,11 @@ ssh memo 'sudo mysql -N -e "select count(*) from memo.note"'
 ```bash
 FILE=office/memo-$(date +%Y%m%d-%H%M%S).sql
 ssh memo 'sudo mysqldump --single-transaction --no-tablespaces memo' > "$FILE"
+chmod 600 "$FILE"
 tail -1 "$FILE"
 ```
 
-마지막 줄에 `Dump completed`가 있어야 끝까지 받은 것입니다. `.sql` 파일은 Git에 올라가지 않습니다.
+`chmod 600`은 나만 읽을 수 있게 합니다. 마지막 줄에 `Dump completed`가 있어야 끝까지 받은 것입니다. `.sql` 파일은 Git에 올라가지 않습니다.
 
 ## 6. Windows 웹 서버가 밖에서 안 열릴 때
 
